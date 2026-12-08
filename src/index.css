@@ -30,7 +30,7 @@
   }
 }
 
-#rentamember-info {
+.rentamember-info {
   @starting-style {
     opacity: 0;
   }

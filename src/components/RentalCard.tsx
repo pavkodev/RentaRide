@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import type { carInfo } from "../types/types";
-import { CalendarContext } from "../contexts/CalendarContext";
+import { RentalContext } from "../contexts/RentalContext";
 
 const RentalCard = ({ car }: { car: carInfo }) => {
   const RATING_SCALE_MIN = 4.5; //mock database ratings did not go below 7
@@ -22,7 +22,7 @@ const RentalCard = ({ car }: { car: carInfo }) => {
         : "border-green-600/40 bg-green-300/30 fill-green-300/80 text-green-300/80"
     }`;
 
-  const { days: rentalDays } = useContext(CalendarContext);
+  const { days: rentalDays } = useContext(RentalContext);
 
   const displayExtrasRates = (base: number, percentage: number): string => {
     if (!rentalDays) return "";
@@ -196,7 +196,7 @@ const RentalCard = ({ car }: { car: carInfo }) => {
               {displayExtrasRates(car.pricing.dailyRate, 35)}
             </p>
             <p>
-              Monthly installments interest - &#8364;
+              Monthly instalments interest - &#8364;
               {displayExtrasRates(car.pricing.dailyRate, 12)}
             </p>
             {/* interest-free monthly repayments and 5% */}
@@ -204,12 +204,9 @@ const RentalCard = ({ car }: { car: carInfo }) => {
               Become a{" "}
               <span className="group relative cursor-help underline decoration-dotted underline-offset-2">
                 RentaMember
-                <aside
-                  id="rentamember-info"
-                  className="absolute bottom-full left-0 z-10 hidden w-full rounded-md bg-black/70 py-2 text-center text-sm text-white opacity-0 transition-all transition-discrete duration-200 group-hover:block group-hover:opacity-100 motion-reduce:transition-none"
-                >
-                  interest-free monthly installments and 5% off your rental
-                </aside>
+                <span className="rentamember-info absolute bottom-full left-0 z-10 hidden w-full rounded-md bg-black/70 px-1 py-2 text-center text-sm text-white opacity-0 transition-all transition-discrete duration-200 group-hover:block group-hover:opacity-100 motion-reduce:transition-none">
+                  interest-free monthly instalments and 5% off your rental
+                </span>
               </span>
             </p>
           </>

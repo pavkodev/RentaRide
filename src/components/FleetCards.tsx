@@ -1,12 +1,13 @@
 import { useContext, useEffect, useState } from "react";
 import type { carInfo } from "../types/types";
 import RentalCard from "./RentalCard";
-import { CalendarContext } from "../contexts/CalendarContext";
+import { RentalContext } from "../contexts/RentalContext";
 
 const FleetCards = () => {
   const dataPath = "https://api.npoint.io/8b37b84c2b7b1b848ea3.json";
   const [data, setData] = useState<carInfo[]>([]);
-  const { days: rentalDays } = useContext(CalendarContext);
+  const { days: rentalDays } = useContext(RentalContext);
+  const { locations, setLocations } = useContext(RentalContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -53,17 +54,31 @@ const FleetCards = () => {
             },
           };
           setData((prev: carInfo[]) => [...prev, car]);
+
+          setLocations((prevLocations: string[]): string[] => {
+            if (
+              !prevLocations.includes(
+                car.location.city + ", " + car.location.country,
+              )
+            ) {
+              return [
+                ...prevLocations,
+                car.location.city + ", " + car.location.country,
+              ];
+            } else return prevLocations;
+          });
         });
       } catch (error) {
         console.error(error);
       }
     };
     fetchData();
-  }, []);
+  }, [setLocations]);
 
   useEffect(() => {
     console.log(data);
-  }, [data]);
+    console.log(locations);
+  }, [data, locations]);
   return rentalDays ? (
     <div className="m-auto grid w-fit sm:grid-cols-2 lg:grid-cols-3 xl:block">
       {data.slice(0, 20).map((datum, index) => (
